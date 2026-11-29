@@ -28,6 +28,11 @@ export default function TaskListContainer() {
   return (
     <div className={styles.container}>
       <h1>タスク一覧</h1>
+      <div className={styles.taskListHeader}>
+        <Link to="/tasks/new" className={styles.newTaskLink}>
+          新規作成
+        </Link>
+      </div>
       <div className={styles.tableContainer}>
         <div className={styles.header}>
           <div>タスク名</div>
@@ -37,7 +42,11 @@ export default function TaskListContainer() {
         </div>
         <div className={styles.taskList}>
           {tasks.map((task) => (
-            <TaskCard key={task.id} task={task} />
+            <TaskCard
+              key={task.id}
+              task={task}
+              onToggleStatus={handleToggleStatus}
+            />
           ))}
         </div>
       </div>
