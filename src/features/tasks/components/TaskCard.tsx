@@ -6,31 +6,19 @@ import { Task } from "../../../types/task";
 
 type Props = {
   task: Task;
-  onToggleStatus: (taskId: Task['id'], newStatus: boolean) => void;
 };
 
-export default function TaskCard({ task, onToggleStatus }: Props) {
-  
-  // ステータス変更時のハンドラー
-  const handleStatusChange = (e: React.ChangeEvent<HTMLSelectElement>) => {
-    const newStatus = e.target.value === "true";
-    if (onToggleStatus) {
-      onToggleStatus(task.id, newStatus);
-    }
-  };
-
+export default function TaskCard({ task }: Props) {
   return (
     <div className={styles.taskCard}>
       <Link to={`/tasks/${task.id}`} className={styles.detailLink}>
         <h3 className={styles.taskTitle}>{task.title}</h3>
       </Link>
-      <select
-        value={task.status ? "true" : "false"}
-        onChange={handleStatusChange}
-        className={`${styles.badge} ${task.status ? styles.completed : styles.incomplete}`}
-      >
-        <option value="false">{getStatusLabel(false)}</option>  {/* 未完了の場合のラベル */}
-        <option value="true">{getStatusLabel(true)}</option>    {/* 完了の場合のラベル */}
-      </select>
+      <p className={`${styles.badge} ${task.status ? styles.completed : styles.incomplete}`}>
+        {getStatusLabel(task.status)}
+      </p> {/* importしたgetStatusLabel関数を使用して、引数にstatusを渡す */}
+      <p className={`${styles.badge} ${getPriorityClass(task.priority, styles)}`}>{task.priority}</p>  {/* importしたgetPriorityClass関数を使用して、引数にpriorityとstylesを渡す */}
+      <p className={styles.taskDueDate}>{task.dueDate}</p>
+    </div>
   );
 }
