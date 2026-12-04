@@ -1,3 +1,4 @@
+
 .container {
   width: 90%;
   max-width: 1400px;
@@ -30,12 +31,14 @@
 .taskList > *:not(:last-child) {
   border-bottom: 1px solid #e5e7eb;
 }
-/* src/features/tasks/styles/TaskListContainer.module.css の一部 */
+
+/* 新規作成リンクの配置 */
 .taskListHeader {
   text-align: right;
   margin-bottom: 1rem;
 }
 
+/* 新規作成リンクのデザイン */
 .newTaskLink {
   display: inline-block;
   background-color: #0070f3;
@@ -47,6 +50,7 @@
   transition: background-color 0.3s ease;
 }
 
+/* マウスを乗せたときの色 */
 .newTaskLink:hover {
   background-color: #0051bb;
 }
