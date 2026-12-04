@@ -1,9 +1,11 @@
+
 import { Link } from "react-router-dom";
 import styles from "../styles/taskDetail.module.css";
 import { getPriorityClass } from "../utils/priority";
 import { getStatusLabel } from "../utils/status-label";
 import type { Task } from "../../../types/task";
 
+// 親コンポーネントから受け取るtaskの型を定義
 type Props = {
   task: Task;
 };
@@ -17,6 +19,7 @@ export default function TaskDetail({ task }: Props) {
         {task.description}
       </p>
 
+      {/* ステータス */}
       <p className={styles.info}>
         ステータス:{" "}
         <span
@@ -28,6 +31,7 @@ export default function TaskDetail({ task }: Props) {
         </span>
       </p>
 
+      {/* 優先度 */}
       <p className={styles.info}>
         優先度:{" "}
         <span
@@ -40,9 +44,37 @@ export default function TaskDetail({ task }: Props) {
         </span>
       </p>
 
-      <Link to="/tasks" className={styles.link}>
-        タスク一覧へ戻る
-      </Link>
+      {/* 期限日 */}
+      <p className={styles.info}>
+        期限日: {task.dueDate}
+      </p>
+
+      {/* 作成日 */}
+      <p className={styles.info}>
+        作成日: {new Date(task.createdAt).toLocaleString()}
+      </p>
+
+      {/* 更新日 */}
+      <p className={styles.info}>
+        更新日: {new Date(task.updatedAt).toLocaleString()}
+      </p>
+
+      {/* リンク */}
+      <div className={styles.links}>
+        <Link
+          to={`/tasks/${task.id}/edit`}
+          className={styles.editLink}
+        >
+          編集する
+        </Link>
+
+        <Link
+          to="/tasks"
+          className={styles.backLink}
+        >
+          タスク一覧に戻る
+        </Link>
+      </div>
     </div>
   );
 }
