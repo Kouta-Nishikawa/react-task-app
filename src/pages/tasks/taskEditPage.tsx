@@ -1,7 +1,9 @@
+import TaskEditContainer from "../../features/tasks/containers/TaskEditFormContainer";
+
 export default function TaskEditPage() {
   return (
     <div>
-      {/* ここにタスク編集画面のコンポーネントを追加します */}
+      <TaskEditContainer />
     </div>
-  )
+  );
 }
